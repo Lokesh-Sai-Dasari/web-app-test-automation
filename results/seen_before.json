@@ -1,0 +1,596 @@
+{
+  "possible": 127,
+  "seconds": 254,
+  "results": [
+    {
+      "file": "recalls/api.py",
+      "line": 84,
+      "layer": "backend",
+      "before": "if date_from and date_to and date_from > date_to:",
+      "after": "if date_from and date_to or date_from > date_to:",
+      "api": "caught",
+      "ui": "caught",
+      "test": "test_pages_cover_every_recall_once_newest_first"
+    },
+    {
+      "file": "recalls/api.py",
+      "line": 163,
+      "layer": "backend",
+      "before": "def watchlist_matches(limit: int = Query(20, ge=1, le=100), scan: int = Query(1000, ge=1, le=5000),",
+      "after": "def watchlist_matches(limit: int = Query(20, ge=1, le=1000), scan: int = Query(1000, ge=1, le=5000),",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 56,
+      "layer": "backend",
+      "before": "where.append(\"r.report_date >= ?\")",
+      "after": "where.append(\"r.report_date > ?\")",
+      "api": "caught",
+      "ui": "missed",
+      "test": "test_date_range_includes_both_ends"
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 52,
+      "layer": "backend",
+      "before": "return recall[\"state\"] == state or distributed_in(state, recall[\"distribution_pattern\"])",
+      "after": "return recall[\"state\"] != state or distributed_in(state, recall[\"distribution_pattern\"])",
+      "api": "caught",
+      "ui": "missed",
+      "test": "test_state_matches_where_the_food_was_sent"
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 99,
+      "layer": "backend",
+      "before": "\"WHERE length(state) = 2 GROUP BY state ORDER BY recalls DESC\")]",
+      "after": "\"WHERE length(state) = 2 GROUP BY state ORDER BY recalls ASC\")]",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 48,
+      "layer": "backend",
+      "before": "if item[\"kind\"] == \"firm\":",
+      "after": "if item[\"kind\"] != \"firm\":",
+      "api": "caught",
+      "ui": "missed",
+      "test": "test_state_matches_where_the_food_was_sent"
+    },
+    {
+      "file": "recalls/api.py",
+      "line": 84,
+      "layer": "backend",
+      "before": "if date_from and date_to and date_from > date_to:",
+      "after": "if date_from or date_to and date_from > date_to:",
+      "api": "caught",
+      "ui": "caught",
+      "test": "test_date_range_includes_both_ends"
+    },
+    {
+      "file": "recalls/api.py",
+      "line": 132,
+      "layer": "backend",
+      "before": "if not (len(value) == 2 and value.isalpha()):",
+      "after": "if (len(value) == 2 and value.isalpha()):",
+      "api": "caught",
+      "ui": "caught",
+      "test": "test_watchlist_add_repeat_delete"
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 90,
+      "layer": "backend",
+      "before": "\"COUNT(DISTINCT event_id) AS events, \"",
+      "after": "\"COUNT(event_id) AS events, \"",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 95,
+      "layer": "backend",
+      "before": "\"SELECT classification, COUNT(*) AS recalls, COUNT(DISTINCT event_id) AS events \"",
+      "after": "\"SELECT classification, COUNT(*) AS recalls, COUNT(event_id) AS events \"",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 70,
+      "layer": "backend",
+      "before": "\"pages\": (total + page_size - 1) // page_size, \"items\": [as_recall(row) for row in rows]}",
+      "after": "\"pages\": (total - page_size - 1) // page_size, \"items\": [as_recall(row) for row in rows]}",
+      "api": "caught",
+      "ui": "caught",
+      "test": "test_pages_cover_every_recall_once_newest_first"
+    },
+    {
+      "file": "recalls/api.py",
+      "line": 210,
+      "layer": "backend",
+      "before": "def list_deliveries(limit: int = Query(50, ge=1, le=500), conn: sqlite3.Connection = Depends(get_conn)):",
+      "after": "def list_deliveries(limit: int = Query(50, ge=0, le=500), conn: sqlite3.Connection = Depends(get_conn)):",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 70,
+      "layer": "backend",
+      "before": "\"pages\": (total + page_size - 1) // page_size, \"items\": [as_recall(row) for row in rows]}",
+      "after": "\"pages\": (total + page_size) // page_size, \"items\": [as_recall(row) for row in rows]}",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 41,
+      "layer": "backend",
+      "before": "value = item[\"value\"].strip().lower()",
+      "after": "value = item[\"value\"].strip()",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 29,
+      "layer": "backend",
+      "before": "if name and re.search(rf\"(?<!West )\\b{name}\\b\", distribution, re.I):",
+      "after": "if name or re.search(rf\"(?<!West )\\b{name}\\b\", distribution, re.I):",
+      "api": "caught",
+      "ui": "missed",
+      "test": "test_state_matches_where_the_food_was_sent"
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 45,
+      "layer": "backend",
+      "before": "order = \"r.report_date DESC, r.id DESC\"  # newest first",
+      "after": "order = \"r.report_date DESC, r.id ASC\"  # newest first",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 86,
+      "layer": "backend",
+      "before": "\"SELECT COUNT(*), COUNT(DISTINCT event_id), MIN(report_date), MAX(report_date) FROM recalls\"",
+      "after": "\"SELECT COUNT(*), COUNT(event_id), MIN(report_date), MAX(report_date) FROM recalls\"",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 18,
+      "layer": "backend",
+      "before": "return \" \".join(f'\"{word}\"' for word in words) or None",
+      "after": "return \" \".join(f'\"{word}\"' for word in words) and None",
+      "api": "caught",
+      "ui": "caught",
+      "test": "test_text_search_needs_every_word_and_survives_odd_characters"
+    },
+    {
+      "file": "recalls/api.py",
+      "line": 151,
+      "layer": "backend",
+      "before": "conn.commit()",
+      "after": "pass",
+      "api": "caught",
+      "ui": "caught",
+      "test": "test_watchlist_add_repeat_delete"
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 43,
+      "layer": "backend",
+      "before": "return False",
+      "after": "return True",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/api.py",
+      "line": 84,
+      "layer": "backend",
+      "before": "if date_from and date_to and date_from > date_to:",
+      "after": "if date_from and date_to and date_from >= date_to:",
+      "api": "caught",
+      "ui": "missed",
+      "test": "test_one_day_range_is_allowed"
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 53,
+      "layer": "backend",
+      "before": "return False",
+      "after": "return True",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/api.py",
+      "line": 163,
+      "layer": "backend",
+      "before": "def watchlist_matches(limit: int = Query(20, ge=1, le=100), scan: int = Query(1000, ge=1, le=5000),",
+      "after": "def watchlist_matches(limit: int = Query(20, ge=0, le=100), scan: int = Query(1000, ge=1, le=5000),",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 49,
+      "layer": "backend",
+      "before": "return value in recall[\"recalling_firm\"].lower()",
+      "after": "return value in recall[\"recalling_firm\"]",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 106,
+      "layer": "backend",
+      "before": "\"COUNT(DISTINCT event_id) AS events FROM recalls GROUP BY year, category ORDER BY year\")]",
+      "after": "\"COUNT(event_id) AS events FROM recalls GROUP BY year, category ORDER BY year\")]",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/search.py",
+      "line": 101,
+      "layer": "backend",
+      "before": "\"SELECT category, COUNT(*) AS recalls, COUNT(DISTINCT event_id) AS events, \"",
+      "after": "\"SELECT category, COUNT(*) AS recalls, COUNT(event_id) AS events, \"",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 30,
+      "layer": "backend",
+      "before": "return True",
+      "after": "return False",
+      "api": "missed",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "recalls/watchlist.py",
+      "line": 52,
+      "layer": "backend",
+      "before": "return recall[\"state\"] == state or distributed_in(state, recall[\"distribution_pattern\"])",
+      "after": "return recall[\"state\"] == state and distributed_in(state, recall[\"distribution_pattern\"])",
+      "api": "caught",
+      "ui": "missed",
+      "test": "test_state_matches_where_the_food_was_sent"
+    },
+    {
+      "file": "recalls/api.py",
+      "line": 132,
+      "layer": "backend",
+      "before": "if not (len(value) == 2 and value.isalpha()):",
+      "after": "if not (len(value) == 2 or value.isalpha()):",
+      "api": "caught",
+      "ui": "missed",
+      "test": "test_bad_watch_items_are_refused[item0]"
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 107,
+      "layer": "frontend",
+      "before": "{matches.length === 0 && <p className=\"muted\">No recent recall matches the watchlist.</p>}",
+      "after": "{matches.length === 0 || <p className=\"muted\">No recent recall matches the watchlist.</p>}",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/DashboardPage.tsx",
+      "line": 25,
+      "layer": "frontend",
+      "before": "const allergen = stats.by_category.find((row) => row.category === \"undeclared_allergen\")?.[measure] ?? 0;",
+      "after": "const allergen = stats.by_category.find((row) => row.category === \"undeclared_allergen\")?.[measure] && 0;",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/SearchPage.tsx",
+      "line": 155,
+      "layer": "frontend",
+      "before": "{recall.product_description.length > 110 && \"\u2026\"}",
+      "after": "{recall.product_description.length > 110 || \"\u2026\"}",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/components/Pagination.tsx",
+      "line": 17,
+      "layer": "frontend",
+      "before": "<button type=\"button\" onClick={() => onChange(page + 1)} disabled={page >= pages}>",
+      "after": "<button type=\"button\" onClick={() => onChange(page + 1)} disabled={page > pages}>",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_next_and_previous_move_one_page_and_stop_at_the_ends"
+    },
+    {
+      "file": "frontend/src/components/DetailPanel.tsx",
+      "line": 45,
+      "layer": "frontend",
+      "before": "{error && <p role=\"alert\" className=\"error\">{error}</p>}",
+      "after": "{error || <p role=\"alert\" className=\"error\">{error}</p>}",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 152,
+      "layer": "frontend",
+      "before": "{deliveries.length === 0 && <p className=\"muted\">No webhook has been sent yet.</p>}",
+      "after": "{deliveries.length !== 0 && <p className=\"muted\">No webhook has been sent yet.</p>}",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/SearchPage.tsx",
+      "line": 160,
+      "layer": "frontend",
+      "before": "{recall.allergens.length > 0 && <small>{recall.allergens.join(\", \")}</small>}",
+      "after": "{recall.allergens.length > 0 || <small>{recall.allergens.join(\", \")}</small>}",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 91,
+      "layer": "frontend",
+      "before": "{items.length === 0 && <p className=\"muted\">Nothing on the watchlist yet.</p>}",
+      "after": "{items.length !== 0 && <p className=\"muted\">Nothing on the watchlist yet.</p>}",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_watch_item_shows_matches_and_can_be_removed"
+    },
+    {
+      "file": "frontend/src/components/DetailPanel.tsx",
+      "line": 46,
+      "layer": "frontend",
+      "before": "{!recall && !error && <p className=\"muted\">Loading\u2026</p>}",
+      "after": "{!recall || !error && <p className=\"muted\">Loading\u2026</p>}",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 38,
+      "layer": "frontend",
+      "before": "setMessage((await action()) || \"\");",
+      "after": "setMessage((await action()) && \"\");",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_webhook_secret_is_shown_when_added"
+    },
+    {
+      "file": "frontend/src/api.ts",
+      "line": 14,
+      "layer": "frontend",
+      "before": "return response.status === 204 ? (undefined as T) : response.json();",
+      "after": "return response.status !== 204 ? (undefined as T) : response.json();",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_menu_opens_each_screen_and_marks_it"
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 87,
+      "layer": "frontend",
+      "before": "maxLength={80} placeholder={kind === \"state\" ? \"WI\" : kind === \"firm\" ? \"Firm name\" : \"sesame\"} />",
+      "after": "maxLength={80} placeholder={kind === \"state\" ? \"WI\" : kind !== \"firm\" ? \"Firm name\" : \"sesame\"} />",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/SearchPage.tsx",
+      "line": 155,
+      "layer": "frontend",
+      "before": "{recall.product_description.length > 110 && \"\u2026\"}",
+      "after": "{recall.product_description.length >= 110 && \"\u2026\"}",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/api.ts",
+      "line": 21,
+      "layer": "frontend",
+      "before": "body: body === undefined ? undefined : JSON.stringify(body),",
+      "after": "body: body !== undefined ? undefined : JSON.stringify(body),",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_watch_item_shows_matches_and_can_be_removed"
+    },
+    {
+      "file": "frontend/src/pages/DashboardPage.tsx",
+      "line": 65,
+      "layer": "frontend",
+      "before": "<ColumnChart title={`${measure === \"recalls\" ? \"Recalled products\" : \"Recall events\"} per year`} unit={unit}",
+      "after": "<ColumnChart title={`${measure !== \"recalls\" ? \"Recalled products\" : \"Recall events\"} per year`} unit={unit}",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_dashboard_counts_products_and_events"
+    },
+    {
+      "file": "frontend/src/pages/DashboardPage.tsx",
+      "line": 37,
+      "layer": "frontend",
+      "before": "<input type=\"radio\" name=\"measure\" checked={measure === \"events\"} onChange={() => setMeasure(\"events\")} />",
+      "after": "<input type=\"radio\" name=\"measure\" checked={measure !== \"events\"} onChange={() => setMeasure(\"events\")} />",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_dashboard_counts_products_and_events"
+    },
+    {
+      "file": "frontend/src/pages/SearchPage.tsx",
+      "line": 126,
+      "layer": "frontend",
+      "before": "{result && result.items.length > 0 && (",
+      "after": "{result || result.items.length > 0 && (",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_menu_opens_each_screen_and_marks_it"
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 91,
+      "layer": "frontend",
+      "before": "{items.length === 0 && <p className=\"muted\">Nothing on the watchlist yet.</p>}",
+      "after": "{items.length === 0 || <p className=\"muted\">Nothing on the watchlist yet.</p>}",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_watch_item_shows_matches_and_can_be_removed"
+    },
+    {
+      "file": "frontend/src/pages/DashboardPage.tsx",
+      "line": 24,
+      "layer": "frontend",
+      "before": "const classI = stats.by_class.find((row) => row.classification === \"Class I\")?.[measure] ?? 0;",
+      "after": "const classI = stats.by_class.find((row) => row.classification !== \"Class I\")?.[measure] ?? 0;",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_dashboard_counts_products_and_events"
+    },
+    {
+      "file": "frontend/src/pages/SearchPage.tsx",
+      "line": 39,
+      "layer": "frontend",
+      "before": ".catch((problem: Error) => !cancelled && setError(problem.message))",
+      "after": ".catch((problem: Error) => !cancelled && null)",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_dates_in_the_wrong_order_show_a_message"
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 39,
+      "layer": "frontend",
+      "before": "await refresh();",
+      "after": "",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_watch_item_shows_matches_and_can_be_removed"
+    },
+    {
+      "file": "frontend/src/pages/DashboardPage.tsx",
+      "line": 70,
+      "layer": "frontend",
+      "before": ".sort((a, b) => b.value - a.value)} />",
+      "after": ".sort((a, b) => a.value - b.value)} />",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/SearchPage.tsx",
+      "line": 126,
+      "layer": "frontend",
+      "before": "{result && result.items.length > 0 && (",
+      "after": "{result && result.items.length > 0 || (",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_menu_opens_each_screen_and_marks_it"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 20,
+      "layer": "frontend",
+      "before": "const current = PAGES.find((page) => page.hash === hash) ?? PAGES[0];",
+      "after": "const current = PAGES.find((page) => page.hash === hash) && PAGES[0];",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_menu_opens_each_screen_and_marks_it"
+    },
+    {
+      "file": "frontend/src/pages/SearchPage.tsx",
+      "line": 160,
+      "layer": "frontend",
+      "before": "{recall.allergens.length > 0 && <small>{recall.allergens.join(\", \")}</small>}",
+      "after": "{recall.allergens.length >= 0 && <small>{recall.allergens.join(\", \")}</small>}",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 168,
+      "layer": "frontend",
+      "before": "<td>{delivery.ok ? \"Delivered\" : `Failed (${delivery.status_code ?? delivery.error})`}</td>",
+      "after": "<td>{delivery.ok ? \"Delivered\" : `Failed (${delivery.status_code && delivery.error})`}</td>",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/WatchlistPage.tsx",
+      "line": 153,
+      "layer": "frontend",
+      "before": "{deliveries.length > 0 && (",
+      "after": "{deliveries.length >= 0 && (",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/DashboardPage.tsx",
+      "line": 22,
+      "layer": "frontend",
+      "before": "const unit = measure === \"recalls\" ? \"recalled products\" : \"recall events\";",
+      "after": "const unit = measure !== \"recalls\" ? \"recalled products\" : \"recall events\";",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/components/DetailPanel.tsx",
+      "line": 18,
+      "layer": "frontend",
+      "before": "api.recall(recallNumber).then(setRecall).catch((problem: Error) => setError(problem.message));",
+      "after": "api.recall(recallNumber).then(setRecall).catch((problem: Error) => null);",
+      "api": "not run",
+      "ui": "missed",
+      "test": ""
+    },
+    {
+      "file": "frontend/src/pages/SearchPage.tsx",
+      "line": 170,
+      "layer": "frontend",
+      "before": "{selected && <DetailPanel recallNumber={selected} onClose={() => setSelected(null)} />}",
+      "after": "{selected || <DetailPanel recallNumber={selected} onClose={() => setSelected(null)} />}",
+      "api": "not run",
+      "ui": "caught",
+      "test": "test_details_open_with_the_full_record_and_close"
+    }
+  ]
+}
